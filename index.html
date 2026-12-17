@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kuis Segitiga Sama Sisi</title>
+<meta name="claude:search" content="Kuis interaktif matematika tentang segitiga sama sisi untuk mahasiswa PGSD. Ada 4 soal uraian dengan kolom jawaban, kunci jawaban yang bisa dibuka, penilaian diri, dan skor akhir. Tampilan penuh warna dan ceria.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg1:#ff9a8b;--bg2:#6a82fb;--card:#ffffff;--text:#2b2d42;--soft:#f3f0ff;--key:#e8fff3;--keyb:#2ec27e;--p:#7c4dff;--o:#ff7a45;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:#25233d;--text:#f1efff;--soft:#322f55;--key:#16372b}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Segoe UI",system-ui,Arial,sans-serif;color:var(--text);background:radial-gradient(circle at 0 0,#ffd93b 0,#ffb320 80px,transparent 82px),radial-gradient(ellipse 80px 26px at 82% 10%,#fff 60%,transparent 64%),radial-gradient(ellipse 60px 20px at 30% 22%,#fff 60%,transparent 64%),linear-gradient(180deg,transparent 88%,#7ed321 88%,#3f9b1a 100%),linear-gradient(180deg,#6ec6ff,#b8e6ff 65%,#e3f6ff);background-attachment:fixed;padding:16px}
+.wrap{max-width:640px;margin:0 auto}
+h1{text-align:center;font-size:2.3rem;margin:8px 0 6px;letter-spacing:1px;-webkit-text-stroke:7px #fff;paint-order:stroke fill;text-shadow:0 4px 8px #0003}
+h1 .o{color:#ee3d00}h1 .bl{color:#0a6be0}
+.tiles{display:flex;justify-content:center;gap:8px;margin-bottom:12px}
+.tiles b{width:34px;height:34px;border-radius:9px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.1rem;box-shadow:0 3px 6px #0003}
+.tiles b:nth-child(1){background:#ffb320;transform:rotate(-8deg)}.tiles b:nth-child(2){background:#ff5a8a;transform:rotate(5deg)}.tiles b:nth-child(3){background:#a66cff;transform:rotate(-5deg)}.tiles b:nth-child(4){background:#6fdc1a;transform:rotate(8deg)}
+.sub{color:#fff;text-align:center;margin:0 auto 12px;background:#ff5a8a;border:2px solid #fff;border-radius:8px;padding:6px 16px;width:fit-content;max-width:100%;font-weight:800;letter-spacing:1px;font-size:.85rem;box-shadow:0 4px 8px #0003}
+.bar{height:12px;background:#fff5;border-radius:99px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffe259,#ffa751);border-radius:99px;transition:width .4s}
+.card{background:var(--card);border-radius:22px;padding:20px;box-shadow:0 10px 30px #0003}
+.badge{display:inline-block;background:#ff5a8a;color:#fff;border-radius:99px;padding:4px 14px;font-weight:700;font-size:.85rem}
+.q{font-size:1.1rem;font-weight:700;margin:12px 0}
+svg{display:block;margin:6px auto;max-width:150px}
+textarea{width:100%;min-height:110px;border:2px solid #c9bdff;border-radius:14px;padding:12px;font:inherit;background:var(--soft);color:var(--text);resize:vertical}
+textarea:focus{outline:none;border-color:var(--p)}
+button{border:0;border-radius:14px;padding:12px 18px;font:inherit;font-weight:700;color:#fff;cursor:pointer;margin-top:10px;transition:transform .1s}
+button:active{transform:scale(.96)}
+.b1{background:linear-gradient(135deg,#1a8cf0,#0a5fd8);width:100%}
+.b2{background:linear-gradient(135deg,#2ec27e,#26a69a)}
+.b3{background:linear-gradient(135deg,#ff7a45,#ff4d6d)}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row button{flex:1}
+.key{background:var(--key);border-left:6px solid var(--keyb);border-radius:14px;padding:12px 14px;margin-top:12px;line-height:1.6}
+.key b{color:var(--keyb)}
+.hide{display:none}
+.big{font-size:3.2rem;text-align:center}
+.score{font-size:2.4rem;font-weight:800;text-align:center;color:var(--p)}
+p.c{text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1><span class="o">KUIS</span> <span class="bl">SEGITIGA</span></h1>
+<p class="sub">KUIS MATEMATIKA: SEGITIGA SAMA SISI</p>
+<div class="tiles"><b>1</b><b>2</b><b>3</b><b>4</b></div>
+<div class="bar"><i id="bar"></i></div>
+<div class="card" id="card"></div>
+</div>
+<script>
+var tri='<svg viewBox="0 0 120 100"><polygon points="10,90 110,90 60,4" fill="#ffd166" stroke="#7c4dff" stroke-width="3"/><line x1="60" y1="4" x2="60" y2="90" stroke="#ef476f" stroke-width="3" stroke-dasharray="5 4"/><text x="64" y="55" font-size="12" fill="#ef476f">t</text></svg>';
+var Q=[
+{q:"Mengapa garis tinggi pada segitiga sama sisi membagi alas menjadi dua bagian sama panjang?",
+k:"<b>Jawab:</b> Karena garis tinggi pada segitiga sama sisi juga merupakan garis berat yang membagi alas menjadi dua bagian sama panjang."},
+{q:"Jika panjang sisi segitiga sama sisi adalah 10 cm, berapakah tingginya?",
+k:"<b>Diketahui:</b><br>Sisi = 10 cm<br>Setengah alas = 5 cm<br><b>Penyelesaian:</b><br>t² = 10² − 5²<br>t² = 100 − 25<br>t² = 75<br>t = √75<br>t = 5√3 cm<br>Jadi, tinggi segitiga adalah <b>5√3 cm</b> atau sekitar <b>8,66 cm</b>."},
+{q:"Buktikan kembali rumus luas segitiga sama sisi menggunakan Teorema Pythagoras!",
+k:"<b>Diketahui:</b><br>Sisi = s<br>Setengah alas = s/2<br>Tinggi = t<br><b>Penyelesaian:</b><br>t² = s² − (s/2)²<br>t² = s² − s²/4<br>t² = 3s²/4<br>t = s√3/2<br><b>Rumus luas segitiga:</b><br>L = ½ × alas × tinggi<br>L = ½ × s × (s√3/2)<br>L = s²√3/4<br>Jadi, terbukti bahwa rumus luas segitiga sama sisi adalah <b>L = s²√3/4</b>."},
+{q:"Sebuah segitiga sama sisi memiliki panjang sisi 12 cm. Tentukan luasnya!",
+k:"<b>Diketahui:</b><br>Sisi = 12 cm<br><b>Penyelesaian:</b><br>L = s²√3/4<br>L = 12² × √3/4<br>L = 144√3/4<br>L = 36√3 cm²<br>L = 62,35 cm²<br>Jadi, luas segitiga sama sisi adalah <b>36√3 cm²</b> atau sekitar <b>62,35 cm²</b>."}
+];
+var i=0,score=0,card=document.getElementById('card'),bar=document.getElementById('bar');
+function show(){
+ bar.style.width=(i/Q.length*100)+'%';
+ if(i>=Q.length){return done();}
+ var d=Q[i];
+ card.innerHTML='<span class="badge">Soal '+(i+1)+' dari '+Q.length+'</span>'+tri+
+ '<div class="q">'+d.q+'</div>'+
+ '<textarea id="a" placeholder="Tulis jawabanmu di sini..."></textarea>'+
+ '<button class="b1" id="cek">🔍 Lihat Kunci Jawaban</button>'+
+ '<div id="res" class="hide"><div class="key">'+d.k+'</div>'+
+ '<p class="c"><b>Bagaimana jawabanmu?</b></p>'+
+ '<div class="row"><button class="b2" id="ok">✅ Jawabanku benar</button><button class="b3" id="no">📖 Perlu belajar lagi</button></div></div>';
+ document.getElementById('cek').onclick=function(){
+  document.getElementById('res').className='';this.className='hide';
+  document.getElementById('a').readOnly=true;};
+ document.getElementById('ok').onclick=function(){score++;i++;show();};
+ document.getElementById('no').onclick=function(){i++;show();};
+}
+function done(){
+ var p=Math.round(score/Q.length*100);
+ var e=p==100?'🏆':p>=50?'🌟':'💪';
+ var m=p==100?'Luar biasa! Semua benar!':p>=50?'Bagus! Sedikit lagi sempurna.':'Jangan menyerah, pelajari kunci jawabannya lalu coba lagi!';
+ card.innerHTML='<div class="big">'+e+'</div><div class="score">'+score+' / '+Q.length+'</div><p class="c"><b>'+m+'</b></p><button class="b1" id="ulang">🔄 Ulangi Kuis</button>';
+ document.getElementById('ulang').onclick=function(){i=0;score=0;show();};
+}
+show();
+</script>
+</body>
+</html>
